@@ -50,6 +50,9 @@ public class AuthService : IAuthService
             throw new AuthenticationFailedException("Invalid email or password.");
         }
 
+        // NOTE: No email-confirmed check here because email verification is intentionally
+        // skipped — this project was built for the Fionetix job interview assessment.
+
         _logger.LogInformation("Successful login for user: {Email}", dto.Email);
         return await GenerateAuthResponseAsync(user);
     }
@@ -78,6 +81,11 @@ public class AuthService : IAuthService
         }
 
         await _userManager.AddToRoleAsync(user, dto.Role);
+
+        // NOTE: Email verification is intentionally skipped for this project.
+        // This application was built as part of the Fionetix job interview assessment,
+        // so newly registered accounts are immediately active without email confirmation.
+
         _logger.LogInformation("New user registered: {Email} with role {Role}", dto.Email, dto.Role);
 
         return await GenerateAuthResponseAsync(user);

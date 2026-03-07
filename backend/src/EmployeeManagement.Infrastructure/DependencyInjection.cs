@@ -35,6 +35,11 @@ public static class DependencyInjection
             options.Password.RequireUppercase = true;
             options.Password.RequireNonAlphanumeric = true;
             options.User.RequireUniqueEmail = true;
+
+            // NOTE: Email verification is intentionally skipped for this project.
+            // This application was built as part of the Fionetix job interview assessment,
+            // so email confirmation is disabled to simplify the evaluation flow.
+            options.SignIn.RequireConfirmedEmail = false;
         })
         .AddEntityFrameworkStores<ApplicationDbContext>()
         .AddDefaultTokenProviders();
